@@ -6,6 +6,7 @@ from app.py so the Streamlit UI code stays focused on presentation.
 
 import csv
 import os
+import tempfile
 from datetime import datetime
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
@@ -14,9 +15,30 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-CHROMA_DB_DIR = "./chroma_db"
-UPLOAD_DIR = "./uploaded_docs"
-FEEDBACK_LOG = "./feedback_log.csv"
+
+def _default_data_dir():
+    """Where chroma_db/uploaded_docs/feedback_log.csv live.
+
+    Defaults to the OS temp directory rather than a path relative to the
+    project folder. On Streamlit Community Cloud, the app runs from a
+    git-synced mount (/mount/src/<repo>) that doesn't support the file
+    locking SQLite needs — writing a Chroma DB there fails with
+    "attempt to write a readonly database" (SQLite error 1032,
+    SQLITE_READONLY_DBMOVED) even though plain file writes succeed there.
+    /tmp (or its OS equivalent) is guaranteed to be a normal local disk
+    everywhere this runs: Streamlit Cloud, Colab, and local machines.
+
+    Set RAG_DATA_DIR to override this — e.g. to a fixed local folder for
+    persistence across runs on your own machine, or a Google Drive path
+    in Colab.
+    """
+    return os.environ.get("RAG_DATA_DIR") or os.path.join(tempfile.gettempdir(), "ragwise_data")
+
+
+DATA_DIR = _default_data_dir()
+CHROMA_DB_DIR = os.path.join(DATA_DIR, "chroma_db")
+UPLOAD_DIR = os.path.join(DATA_DIR, "uploaded_docs")
+FEEDBACK_LOG = os.path.join(DATA_DIR, "feedback_log.csv")
 
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 LLM_MODEL_NAME = "gemini-2.5-flash"
