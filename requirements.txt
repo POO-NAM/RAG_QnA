@@ -1,0 +1,15 @@
+# Mostly unpinned on purpose: this project previously had stale exact
+# pins (mid-2024) that predate Google's "auth key" rollout, and a guessed
+# floor on langchain-community that turned out not to exist. Letting pip
+# resolve current, mutually-compatible versions is more reliable than
+# hand-picking numbers without being able to verify them against live PyPI.
+langchain-core
+langchain-text-splitters
+langchain-community
+langchain-chroma
+langchain-huggingface
+langchain-google-genai>=4.0.0
+chromadb
+pypdf
+streamlit
+pyngrok

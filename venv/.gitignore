@@ -1,0 +1,8 @@
+chroma_db/
+uploaded_docs/
+feedback_log.csv
+temp_*
+__pycache__/
+*.pyc
+venv/
+.streamlit/secrets.toml
