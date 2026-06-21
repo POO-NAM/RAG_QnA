@@ -9,7 +9,7 @@ import rag_engine as rag
 # Page setup + design system
 # --------------------------------------------------------------------------
 
-st.set_page_config(page_title="Personal RAG Assistant", page_icon="📚", layout="wide")
+st.set_page_config(page_title="RAGWise", page_icon="📚", layout="wide")
 
 CUSTOM_CSS = """
 <style>
@@ -177,8 +177,31 @@ def relevance_meter_html(score, css_class):
 # --------------------------------------------------------------------------
 
 with st.sidebar:
-    st.markdown("## 📚 RAG Assistant")
+    st.markdown("## 📚 RAGWise")
     st.caption("Connected — Gemini key loaded from environment/secrets.")
+
+    with st.expander("❓ How to use this app"):
+        st.markdown(
+            "1. **Add documents** — go to **📁 Documents**, upload a PDF "
+            "or TXT file, and click *Process Uploaded Documents*.\n"
+            "2. **Ask questions** — switch to **💬 Chat** and type a "
+            "question about what you uploaded.\n"
+            "3. **Ask follow-ups naturally** — the app remembers the "
+            "conversation, so things like *'what about the second one?'* "
+            "work without repeating context.\n"
+            "4. **Check the sources** — each answer shows a relevance "
+            "badge and an expandable *Sources* panel with the exact "
+            "passages used. Nothing below the relevance threshold is "
+            "shown or used.\n"
+            "5. **Tune relevance** — if answers say *'cannot answer'* "
+            "too often, lower the **Relevance threshold** slider below; "
+            "raise it if sources look off-topic.\n"
+            "6. **Rate answers** — 👍/👎 under each response helps track "
+            "quality over time (see the **📊 Dashboard**).\n"
+            "7. **Start over** — use *Clear Chat History* to reset the "
+            "conversation, or *Clear Knowledge Base* to remove all "
+            "documents and start fresh."
+        )
 
     view = st.radio(
         "Navigate",
@@ -223,12 +246,21 @@ def render_chat_view():
 
     if not has_kb():
         st.markdown(
-            '<div class="kb-empty">No knowledge base yet.<br>'
-            "Head to <b>📁 Documents</b> in the sidebar to upload a PDF or "
-            "TXT file and get started.</div>",
+            '<div class="kb-empty">'
+            "<b>No knowledge base yet — here's how to get started:</b><br><br>"
+            "1. Open <b>📁 Documents</b> in the sidebar<br>"
+            "2. Upload a PDF or TXT file and click <i>Process Uploaded Documents</i><br>"
+            "3. Come back here and ask a question about it"
+            "</div>",
             unsafe_allow_html=True,
         )
         return
+
+    st.caption(
+        "Tip: answers show a relevance badge and an expandable Sources "
+        "panel. Adjust the threshold or get a refresher anytime via "
+        "**❓ How to use this app** in the sidebar."
+    )
 
     for i, turn in enumerate(st.session_state.chat_history):
         if turn["role"] == "user":
