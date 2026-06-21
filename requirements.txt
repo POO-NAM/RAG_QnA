@@ -14,3 +14,4 @@ chromadb
 pypdf
 streamlit
 pyngrok
+torchvision
