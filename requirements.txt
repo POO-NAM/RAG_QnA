@@ -8,6 +8,7 @@ langchain-text-splitters
 langchain-community
 langchain-chroma
 langchain-huggingface
+sentence-transformers
 langchain-google-genai>=4.0.0
 chromadb
 pypdf
